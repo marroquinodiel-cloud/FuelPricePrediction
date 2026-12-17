@@ -74,58 +74,6 @@ is refitted on all 30 observations and forecasts 3, 5, or 10 future weeks.
 Forecasts are educational; they do not account for oil markets, supply disruptions,
 seasonality or local station prices, and have no confidence interval.
 
-## Public hosting (Render via GitHub)
 
-A Dockerfile is included; the application listens on the host's PORT variable
-(default 8080). Render supports Java through Docker.
 
-1. Create a new GitHub repository; do not include local credentials, target, or
-   IDE metadata.
-2. In the extracted project folder (PowerShell):
-   ```powershell
-   git init
-   git add .
-   git status
-   git commit -m "Adapt stock dashboard to fuel price prediction"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/FuelPricePrediction.git
-   git push -u origin main
-   ```
-3. In Render, create a Web Service from the repository. Choose the Docker
-   runtime. The Dockerfile builds the Maven application and runs its JAR.
-4. Set the environment variable EIA_API_KEY in the Render service's Environment
-   settings, not in the repository or Dockerfile.
-5. Deploy and verify the public onrender.com URL: dashboard, fuel loading,
-   forecast, advisor and watchlist. If a purchased custom domain is required,
-   add it in Render settings and follow the DNS instructions for that service.
-   Hosting or domain plans may incur charges; review the chosen plan before
-   signing up.
-6. Share the verified public URL with your instructor.
 
-Hosting guides:
-- https://render.com/docs/docker
-- https://render.com/docs/custom-domains
-
-## Data sources
-
-- EIA API v2 documentation: https://www.eia.gov/opendata/documentation.php
-- EIA weekly retail gasoline and diesel series:
-  https://www.eia.gov/opendata/browser/petroleum/pri/gnd
-- U.S. retail gasoline/diesel report:
-  https://www.eia.gov/petroleum/gasdiesel/
-
-The four EIA series IDs are documented in FuelController.java. All data is
-national, not location-specific or real time.
-
-## Verification status
-
-The JavaScript syntax, HTML element IDs and tag structure, and POM XML were
-checked. JavaScript features were exercised in an isolated mocked-DOM test for
-all four fuel codes, range changes, forecast rows and MAE, advisor cost arithmetic,
-saved watchlist, filtering, and API-error states. The mocks were test-only; the
-application contains no mock fuel data.
-
-Full Java/Maven execution, live EIA integration, Chart.js browser rendering,
-and public hosting still need to be tested. The preparation environment could
-not fetch the existing project's Maven Wrapper distribution and its Chromium
-binary was unavailable. Run the commands above on your machine before submission.
